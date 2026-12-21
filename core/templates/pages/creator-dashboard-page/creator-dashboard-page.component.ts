@@ -132,11 +132,17 @@ export class CreatorDashboardPageComponent {
   }
 
   getExplorationUrl(explorationId: string): string {
-    return '/create/' + explorationId;
+    return this.urlInterpolationService.interpolateUrl(
+      '/create/<exploration_id>',
+      {exploration_id: explorationId}
+    );
   }
 
   getCollectionUrl(collectionId: string): string {
-    return '/collection_editor/create/' + collectionId;
+    return this.urlInterpolationService.interpolateUrl(
+      '/collection_editor/create/<collection_id>',
+      {collection_id: collectionId}
+    );
   }
 
   setMyExplorationsView(newViewType: string): void {

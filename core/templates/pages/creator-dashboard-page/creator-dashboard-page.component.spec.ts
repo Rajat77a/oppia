@@ -23,6 +23,7 @@ import {
 import {CreatorDashboardStats} from 'domain/creator_dashboard/creator-dashboard-stats.model';
 import {CreatorExplorationSummary} from 'domain/summary/creator-exploration-summary.model';
 import {ProfileSummary} from 'domain/user/profile-summary.model';
+import {UrlInterpolationService} from 'domain/utilities/url-interpolation.service';
 import {CreatorDashboardPageComponent} from './creator-dashboard-page.component';
 import {
   ComponentFixture,
@@ -160,10 +161,15 @@ describe('Creator Dashboard Page Component', () => {
     'should get the correct exploration editor page URL corresponding to a' +
       ' given exploration ID',
     () => {
+      const interpolateUrl = spyOn(
+        TestBed.inject(UrlInterpolationService),
+        'interpolateUrl'
+      ).and.callThrough();
       let explorationId = '1';
-      expect(component.getExplorationUrl(explorationId)).toBe(
-        '/create/' + explorationId
-      );
+      expect(component.getExplorationUrl(explorationId)).toBe('/create/1');
+      expect(interpolateUrl).toHaveBeenCalledWith('/create/<exploration_id>', {
+        exploration_id: explorationId,
+      });
     }
   );
 
@@ -171,9 +177,17 @@ describe('Creator Dashboard Page Component', () => {
     'should get the correct collection editor page URL corresponding to a' +
       ' given collection ID',
     () => {
+      const interpolateUrl = spyOn(
+        TestBed.inject(UrlInterpolationService),
+        'interpolateUrl'
+      ).and.callThrough();
       let collectionId = '1';
       expect(component.getCollectionUrl(collectionId)).toBe(
-        '/collection_editor/create/' + collectionId
+        '/collection_editor/create/1'
+      );
+      expect(interpolateUrl).toHaveBeenCalledWith(
+        '/collection_editor/create/<collection_id>',
+        {collection_id: collectionId}
       );
     }
   );
